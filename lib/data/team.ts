@@ -21,14 +21,14 @@ export const POSITION_BLURB: Record<Position, string> = {
 }
 
 export const TEAM: TeamMember[] = [
-  { id: 'ravel', name: 'Nghomsi Feukouo Ravel', role: 'Chef de projet & architecte', position: 'Lead & Architecture', focus: 'Architecture & direction', github: 'Archlord12345', avatarUrl: 'https://github.com/Archlord12345.png', email: 'ravelnghomsi@kernelforge.codes' },
-  { id: 'aliya', name: 'Aliyatou Rachid Oumou Tourab', role: 'Développeuse frontend', position: 'Frontend', focus: 'Frontend desktop & web', github: 'aliya-nadi', avatarUrl: 'https://github.com/aliya-nadi.png', email: 'oumou.aliyatou@facsciences-uy1.cm' },
-  { id: 'judith', name: 'Mandeng Judith Oceanne', role: 'Développeuse mobile', position: 'Mobile', focus: 'Application mobile', github: 'oceannemj', avatarUrl: 'https://github.com/oceannemj.png', email: 'judithoceanne12@gmail.com' },
-  { id: 'william', name: 'Meli William', role: 'Développeur backend', position: 'Backend & Data', focus: 'APIs & bases de données', github: 'WilliamMeli-27', avatarUrl: 'https://github.com/WilliamMeli-27.png', email: 'meliwilliam27@gmail.com' },
-  { id: 'sandra', name: 'Febnchak M. Borelle Sandra', role: 'Développeuse mobile', position: 'Mobile', focus: 'Application mobile', github: 'FEBNCHAK', avatarUrl: null, email: 'sandraborelle0@gmail.com' },
-  { id: 'hassane', name: 'Hassane Youssof Oumar', role: 'Développeur backend', position: 'Backend & Data', focus: 'Microservices', github: 'hawadja1', avatarUrl: null, email: 'h.hawadja1@gmail.com' },
-  { id: 'ange', name: 'Mokam Ange', role: 'Développeur backend', position: 'Backend & Data', focus: 'SGBD & infrastructure', github: 'Ange55-star', avatarUrl: null, email: 'ange.mokam@facsciences-uy1.cm' },
-  { id: 'juvenal', name: 'Sineng Kengni Juvenal', role: 'Développeur backend', position: 'Backend & Data', focus: 'APIs, bases de données & services multiplateformes', github: 'skjuv', avatarUrl: 'https://github.com/skjuv.png', email: 'sinengjuvenal@gmail.com' },
+  { id: 'ravel', name: 'Nghomsi Feukouo Ravel', role: 'Fondateur · Chef de projet & architecte', position: 'Lead & Architecture', focus: 'Architecture full-stack, agents IA & direction technique', github: 'Archlord12345', avatarUrl: 'https://github.com/Archlord12345.png', email: 'ravelnghomsi@kernelforge.codes' },
+  { id: 'aliya', name: 'Aliyatou Rachid Oumou Tourab', role: 'Développeuse full-stack & UI/UX designer', position: 'Frontend', focus: 'Frontend web & desktop Flutter, design UI/UX', github: 'Aliya-nadi', avatarUrl: '/team/aliya.webp', email: 'oumou.aliyatou@facsciences-uy1.cm' },
+  { id: 'judith', name: 'Mandeng Judith Oceanne', role: 'Développeuse mobile', position: 'Mobile', focus: 'Applications mobiles & interfaces JavaScript', github: 'oceannemj', avatarUrl: null, email: 'judithoceanne12@gmail.com' },
+  { id: 'william', name: 'Meli William', role: 'Développeur backend & mobile', position: 'Backend & Data', focus: 'Applications React Native, Java & Dart', github: 'WilliamMeli-27', avatarUrl: 'https://github.com/WilliamMeli-27.png', email: 'meliwilliam27@gmail.com' },
+  { id: 'sandra', name: 'Febnchak M. Borelle Sandra', role: 'Développeuse full-stack', position: 'Mobile', focus: 'Applications mobiles & web, de la maquette au déploiement', github: 'FEBNCHAK', avatarUrl: 'https://github.com/FEBNCHAK.png', email: 'sandraborelle0@gmail.com' },
+  { id: 'hassane', name: 'Hassane Youssouf Oumar', role: 'Développeur full-stack', position: 'Backend & Data', focus: 'APIs NestJS, bases de données & réseaux', github: 'Hawadja', avatarUrl: '/team/hassane.webp', email: 'hawadja1@gmail.com' },
+  { id: 'ange', name: 'Mokam Ange Gabrielle', role: 'Développeuse backend · DevSecOps', position: 'Backend & Data', focus: 'NestJS, Docker, CI/CD & sécurité', github: 'Ange55-star', avatarUrl: null, email: 'ange.mokam@facsciences-uy1.cm' },
+  { id: 'juvenal', name: 'Sineng Kengni Juvenal', role: 'Développeur full-stack · sécurité', position: 'Backend & Data', focus: 'APIs sécurisées, Rust, agents IA & cybersécurité', github: 'SKJUV', avatarUrl: 'https://github.com/SKJUV.png', email: 'sinengjuvenal@gmail.com' },
 ]
 
 export function groupByPosition(members: TeamMember[]) {
