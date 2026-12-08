@@ -25,6 +25,30 @@ function fromMemberRow(row: Member): TeamMember | null {
   return { id: row.id, name: profile.full_name, role: profile.bio?.split('·')[0]?.trim() ?? position, position, focus: profile.bio?.split('·')[1]?.trim() ?? '', github: profile.github_username ?? '', avatarUrl: profile.avatar_url }
 }
 
+function normalizeKey(value: string) {
+  return value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+}
+
+function nameTokens(value: string) {
+  return normalizeKey(value)
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length >= 4)
+}
+
+function isSameMember(local: TeamMember, remote: TeamMember): boolean {
+  if (normalizeKey(local.id) === normalizeKey(remote.id)) return true
+  if (local.github && remote.github && normalizeKey(local.github) === normalizeKey(remote.github)) return true
+  if (normalizeKey(local.name) === normalizeKey(remote.name)) return true
+  const localSet = new Set(nameTokens(local.name))
+  const shared = nameTokens(remote.name).filter((token) => localSet.has(token))
+  return shared.length >= 2
+}
+
+function mergeMembers(local: TeamMember[], remote: TeamMember[]): TeamMember[] {
+  const extras = remote.filter((remoteMember) => !local.some((localMember) => isSameMember(localMember, remoteMember)))
+  return [...local, ...extras]
+}
+
 export function TeamGrid() {
   const [members, setMembers] = useState<TeamMember[]>(TEAM)
   const [loading, setLoading] = useState(isSupabaseConfigured)
@@ -41,7 +65,7 @@ export function TeamGrid() {
         if (error) console.error('Équipe : chargement Supabase impossible, données locales utilisées.', error)
         else {
           const mapped = ((data ?? []) as Member[]).map(fromMemberRow).filter((member): member is TeamMember => member !== null)
-          if (mapped.length) setMembers(mapped)
+          if (mapped.length) setMembers(mergeMembers(TEAM, mapped))
         }
         setLoading(false)
       })

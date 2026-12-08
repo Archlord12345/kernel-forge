@@ -34,9 +34,9 @@ export function TeamStrip() {
                   <Button href="/community" variant="paper">Rejoindre le collectif</Button>
                 </div>
               </div>
-              <ul className="grid grid-cols-4 gap-3 sm:gap-4" aria-label="Membres de l’équipe">
+              <ul className="grid grid-cols-3 gap-3 sm:gap-4" aria-label="Membres de l’équipe">
                 {TEAM.map((member, index) => (
-                  <li key={member.id} className={index % 2 === 1 ? 'translate-y-4' : ''}>
+                  <li key={member.id} className={index % 3 === 1 ? 'translate-y-3' : ''}>
                     <Link href={`/team/${member.id}`} className={`group block sticker-sm overflow-hidden ${ringByPosition[member.position]} p-1.5 transition-transform duration-300 hover:-translate-y-1 hover:rotate-2`} title={member.name}>
                       <span className="block aspect-square overflow-hidden rounded-lg border-2 border-ink bg-ink">
                         <Avatar src={member.avatarUrl} name={member.name} className="transition-transform duration-500 group-hover:scale-110" />
