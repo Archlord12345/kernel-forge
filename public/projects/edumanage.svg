@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#FBF4E8"/>
+  <line x1="160" y1="612" x2="1120" y2="612" stroke="#17120F" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Left Stacked Docker Containers -->
+  <g transform="translate(188, 356)">
+    <rect x="8" y="138" width="176" height="82" rx="14" fill="#17120F"/>
+    <rect x="0" y="130" width="176" height="82" rx="14" fill="#FF6B00" stroke="#17120F" stroke-width="6"/>
+    <line x1="44" y1="146" x2="44" y2="196" stroke="#17120F" stroke-width="5"/>
+    <line x1="88" y1="146" x2="88" y2="196" stroke="#17120F" stroke-width="5"/>
+    <line x1="132" y1="146" x2="132" y2="196" stroke="#17120F" stroke-width="5"/>
+
+    <rect x="28" y="54" width="146" height="72" rx="14" fill="#17120F"/>
+    <rect x="20" y="46" width="146" height="72" rx="14" fill="#4ADE80" stroke="#17120F" stroke-width="6"/>
+    <line x1="60" y1="62" x2="60" y2="102" stroke="#17120F" stroke-width="5"/>
+    <line x1="94" y1="62" x2="94" y2="102" stroke="#17120F" stroke-width="5"/>
+    <line x1="128" y1="62" x2="128" y2="102" stroke="#17120F" stroke-width="5"/>
+  </g>
+
+  <!-- Center School SaaS Dashboard Monitor -->
+  <rect x="404" y="134" width="484" height="344" rx="26" fill="#17120F"/>
+  <rect x="392" y="122" width="484" height="344" rx="26" fill="#1E1B18" stroke="#17120F" stroke-width="6"/>
+  <path d="M584 466 H684 L710 568 H558 Z" fill="#2A2521" stroke="#17120F" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="524" y="564" width="220" height="22" rx="11" fill="#17120F"/>
+
+  <!-- Dashboard Screen Content -->
+  <rect x="422" y="152" width="424" height="284" rx="14" fill="#FBF4E8" stroke="#17120F" stroke-width="4"/>
+  <!-- Sidebar -->
+  <rect x="422" y="152" width="100" height="284" rx="14" fill="#2A2521"/>
+  <rect x="440" y="180" width="64" height="16" rx="8" fill="#FF6B00"/>
+  <rect x="440" y="216" width="54" height="12" rx="6" fill="#FBF4E8" opacity="0.7"/>
+  <rect x="440" y="244" width="60" height="12" rx="6" fill="#FBF4E8" opacity="0.5"/>
+  <rect x="440" y="272" width="48" height="12" rx="6" fill="#4ADE80"/>
+  <!-- Main KPI Cards -->
+  <rect x="544" y="176" width="132" height="82" rx="12" fill="#FF6B00" stroke="#17120F" stroke-width="4"/>
+  <rect x="692" y="176" width="132" height="82" rx="12" fill="#4ADE80" stroke="#17120F" stroke-width="4"/>
+  <!-- Schedule / Table Rows -->
+  <rect x="544" y="280" width="280" height="34" rx="10" fill="#FFFFFF" stroke="#17120F" stroke-width="4"/>
+  <rect x="544" y="328" width="280" height="34" rx="10" fill="#FFFFFF" stroke="#17120F" stroke-width="4"/>
+  <rect x="544" y="376" width="280" height="34" rx="10" fill="#FFFFFF" stroke="#17120F" stroke-width="4"/>
+
+  <!-- Right Database Cylinder + Security Padlock -->
+  <g transform="translate(940, 290)">
+    <ellipse cx="78" cy="244" rx="70" ry="22" fill="#17120F"/>
+    <path d="M8 92 V236 C8 250 39 260 78 260 C117 260 148 250 148 236 V92" fill="#FFFFFF" stroke="#17120F" stroke-width="6"/>
+    <ellipse cx="78" cy="92" rx="70" ry="22" fill="#FF6B00" stroke="#17120F" stroke-width="6"/>
+    <path d="M8 142 C8 156 39 166 78 166 C117 166 148 156 148 142" stroke="#17120F" stroke-width="5"/>
+    <path d="M8 192 C8 206 39 216 78 216 C117 216 148 206 148 192" stroke="#17120F" stroke-width="5"/>
+  </g>
+  <!-- Floating Security Badge -->
+  <circle cx="964" cy="212" r="54" fill="#17120F"/>
+  <circle cx="956" cy="204" r="54" fill="#4ADE80" stroke="#17120F" stroke-width="6"/>
+  <rect x="934" y="198" width="44" height="34" rx="8" fill="#17120F"/>
+  <path d="M944 198 V186 C944 178 949 173 956 173 C963 173 968 178 968 186 V198" stroke="#17120F" stroke-width="6" stroke-linecap="round"/>
+</svg>

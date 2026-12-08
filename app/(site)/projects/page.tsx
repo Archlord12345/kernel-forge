@@ -14,9 +14,9 @@ import { ECOSYSTEM, PROJECTS } from '@/lib/data/projects'
 
 export const metadata: Metadata = {
   title: 'Projets open source',
-  description: 'UniFlow (web, mobile, desktop, backend), Kernel Store, Dino Project : les projets du collectif Kernel Forge, leurs technologies et leur état d’avancement. Code partagé sur demande.',
+  description: 'UniFlow, Éco-Responsable, Skipper 360, BioArena, NexusPay AI, LocalMind, Safinum Lingua, EduManage : les meilleurs projets du collectif Kernel Forge et de ses membres.',
   alternates: { canonical: '/projects' },
-  openGraph: { title: 'Projets open source — Kernel Forge', description: 'Les projets du collectif, d’UniFlow aux projets étudiants.', url: '/projects' },
+  openGraph: { title: 'Projets open source — Kernel Forge', description: 'Les meilleurs projets du collectif et de ses membres : web, mobile, IA, Rust et cybersécurité.', url: '/projects' },
 }
 
 const ECOSYSTEM_ICONS: SpotIconName[] = ['chat', 'saas', 'learn']
@@ -27,7 +27,7 @@ export default function ProjectsPage() {
     <>
       <PageIntro
         title={<>Des projets livrés, <span className="text-forge">pas des promesses.</span></>}
-        lead={`${PROJECTS.length} projets, du produit universitaire complet au jeu de cours. Le code est partagé sur demande : écrivez-nous sur WhatsApp et nous vous ouvrons les dépôts.`}
+        lead={`${PROJECTS.length} projets phares du collectif et de ses membres : écosystème universitaire, Rust, agents IA, mobile Android/Flutter et inclusion numérique.`}
         aside={
           <div className="relative mx-auto w-[70%] max-w-xs lg:w-[78%]">
             <div className="absolute inset-x-[10%] bottom-0 top-[16%] rounded-[3rem] border-2 border-ink bg-forge shadow-hard-paper" aria-hidden="true" />

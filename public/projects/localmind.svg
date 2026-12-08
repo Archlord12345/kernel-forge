@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#FBF4E8"/>
+  <line x1="170" y1="612" x2="1110" y2="612" stroke="#17120F" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Connection Lines from Central Hub to 4 MCP Tool Nodes -->
+  <path d="M640 330 L320 215" stroke="#17120F" stroke-width="6" stroke-dasharray="12 10"/>
+  <path d="M640 330 L960 215" stroke="#17120F" stroke-width="6" stroke-dasharray="12 10"/>
+  <path d="M640 330 L320 495" stroke="#17120F" stroke-width="6" stroke-dasharray="12 10"/>
+  <path d="M640 330 L960 495" stroke="#17120F" stroke-width="6" stroke-dasharray="12 10"/>
+
+  <!-- Central Workstation / Local AI Hub -->
+  <rect x="472" y="182" width="356" height="316" rx="28" fill="#17120F"/>
+  <rect x="460" y="170" width="356" height="316" rx="28" fill="#1E1B18" stroke="#17120F" stroke-width="6"/>
+  <!-- Workstation Stand -->
+  <path d="M585 486 H695 L725 570 H555 Z" fill="#2A2521" stroke="#17120F" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="520" y="566" width="240" height="22" rx="11" fill="#17120F"/>
+
+  <!-- Glowing AI Core Inside Monitor -->
+  <circle cx="638" cy="328" r="96" fill="#FF6B00" opacity="0.22"/>
+  <polygon points="638,248 708,288 708,368 638,408 568,368 568,288" fill="#FF6B00" stroke="#17120F" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="638,278 682,304 682,352 638,378 594,352 594,304" fill="#4ADE80" stroke="#17120F" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="638" cy="328" r="18" fill="#FBF4E8" stroke="#17120F" stroke-width="5"/>
+
+  <!-- Top Left MCP Tool: Terminal -->
+  <rect x="218" y="148" width="164" height="126" rx="20" fill="#17120F"/>
+  <rect x="210" y="140" width="164" height="126" rx="20" fill="#FFFFFF" stroke="#17120F" stroke-width="6"/>
+  <path d="M248 186 L274 204 L248 222" stroke="#FF6B00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="288" y1="222" x2="336" y2="222" stroke="#17120F" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Top Right MCP Tool: Database -->
+  <rect x="906" y="148" width="164" height="126" rx="20" fill="#17120F"/>
+  <rect x="898" y="140" width="164" height="126" rx="20" fill="#4ADE80" stroke="#17120F" stroke-width="6"/>
+  <ellipse cx="980" cy="180" rx="38" ry="14" fill="#FBF4E8" stroke="#17120F" stroke-width="5"/>
+  <path d="M942 180 V228 C942 236 959 242 980 242 C1001 242 1018 236 1018 228 V180" fill="#FBF4E8" stroke="#17120F" stroke-width="5"/>
+  <path d="M942 204 C942 212 959 218 980 218 C1001 218 1018 212 1018 204" stroke="#17120F" stroke-width="5"/>
+
+  <!-- Bottom Left MCP Tool: Document / Code -->
+  <rect x="218" y="438" width="164" height="126" rx="20" fill="#17120F"/>
+  <rect x="210" y="430" width="164" height="126" rx="20" fill="#FF6B00" stroke="#17120F" stroke-width="6"/>
+  <rect x="242" y="464" width="100" height="14" rx="7" fill="#FBF4E8"/>
+  <rect x="242" y="490" width="76" height="14" rx="7" fill="#17120F"/>
+  <rect x="242" y="516" width="90" height="14" rx="7" fill="#FBF4E8"/>
+
+  <!-- Bottom Right MCP Tool: Shield / Sandbox -->
+  <rect x="906" y="438" width="164" height="126" rx="20" fill="#17120F"/>
+  <rect x="898" y="430" width="164" height="126" rx="20" fill="#FFFFFF" stroke="#17120F" stroke-width="6"/>
+  <rect x="952" y="486" width="56" height="44" rx="10" fill="#FF6B00" stroke="#17120F" stroke-width="5"/>
+  <path d="M964 486 V472 C964 462 971 456 980 456 C989 456 996 462 996 472 V486" stroke="#17120F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="980" cy="508" r="6" fill="#17120F"/>
+</svg>

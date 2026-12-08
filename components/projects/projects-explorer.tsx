@@ -20,6 +20,23 @@ const FILTERS: { id: Filter; icon: SpotIconName }[] = [
   { id: 'other', icon: 'mobile' },
 ]
 
+function normalizeRepo(value: string) {
+  return value.trim().toLowerCase().replace(/\/+$/, '')
+}
+
+function mergeProjects(local: Project[], remote: Project[]): Project[] {
+  const knownIds = new Set(local.map((project) => project.id.toLowerCase()))
+  const knownRepos = new Set(local.map((project) => normalizeRepo(project.repoUrl)))
+  const knownNames = new Set(local.map((project) => project.name.trim().toLowerCase()))
+  const extras = remote.filter(
+    (project) =>
+      !knownIds.has(project.id.toLowerCase()) &&
+      !knownRepos.has(normalizeRepo(project.repoUrl)) &&
+      !knownNames.has(project.name.trim().toLowerCase()),
+  )
+  return [...local, ...extras]
+}
+
 export function ProjectsExplorer() {
   const reduced = useReducedMotion()
   const [projects, setProjects] = useState<Project[]>(PROJECTS)
@@ -37,7 +54,7 @@ export function ProjectsExplorer() {
       .then(({ data, error }) => {
         if (cancelled) return
         if (error) console.error('Projets : chargement Supabase impossible, données locales utilisées.', error)
-        else if (data?.length) setProjects((data as ProjectOverride[]).map(fromOverride))
+        else if (data?.length) setProjects(mergeProjects(PROJECTS, (data as ProjectOverride[]).map(fromOverride)))
         setLoading(false)
       })
     return () => {

@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import { ArrowUpRight, Lock } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowUpRight, Lock, User } from 'lucide-react'
 import { Sticker } from '@/components/ui/sticker'
 import { SpotIcon } from '@/components/ui/spot-icon'
 import { CategoryChip } from '@/components/projects/category-chip'
@@ -22,7 +23,14 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-xl font-extrabold tracking-tight">{project.name}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-xl font-extrabold tracking-tight">{project.name}</h3>
+          {project.memberId && project.memberName && (
+            <Link href={`/team/${project.memberId}`} className="inline-flex items-center gap-1 rounded-full border border-ink/20 bg-paper-2 px-2.5 py-0.5 font-display text-xs font-bold text-ink transition-colors hover:border-ink hover:bg-forge">
+              <User className="h-3 w-3" /> {project.memberName}
+            </Link>
+          )}
+        </div>
         <p className="mt-2 flex-1 text-[15px] leading-7 text-smoke">{project.description}</p>
         {project.tags.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
