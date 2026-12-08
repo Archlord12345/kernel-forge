@@ -22,8 +22,8 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'ravel',
     name: 'NGHOMSI FEUKOUO RAVEL',
-    position: 'Lead & Architecture',
-    role: 'Fondateur · Chef de projet & Architecte logiciel',
+    position: 'Direction & CEO',
+    role: 'Fondateur & CEO · Architecte logiciel',
     expertise: 'Architecture full-stack (web, mobile, desktop), agents IA et automatisation (n8n), 3D interactive et coordination open source.',
     githubUsername: 'Archlord12345',
     avatarUrl: 'https://github.com/Archlord12345.png',
@@ -63,8 +63,8 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'aliya',
     name: 'Aliyatou Rachid Oumou Tourab',
-    position: 'Frontend',
-    role: 'Développeuse Full-Stack & UI/UX Designer',
+    position: 'Design, Produit & Marketing',
+    role: 'UI/UX Designer, Marketing & Développeuse Full-Stack',
     expertise: 'Frontend web et desktop Flutter, applications Node.js/Express, design UI/UX et graphique.',
     githubUsername: 'Aliya-nadi',
     avatarUrl: '/team/aliya.webp',
@@ -91,7 +91,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'judith',
     name: 'Mandeng Judith Oceanne',
-    position: 'Mobile',
+    position: 'Développeurs & Produits',
     role: 'Développeuse mobile',
     expertise: 'Prototypage d’applications, interfaces JavaScript/TypeScript et projets Java.',
     githubUsername: 'oceannemj',
@@ -113,7 +113,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'william',
     name: 'Meli William',
-    position: 'Backend & Data',
+    position: 'Développeurs & Produits',
     role: 'Développeur backend & mobile',
     expertise: 'Applications mobiles React Native, logique applicative TypeScript, Java et Dart.',
     githubUsername: 'WilliamMeli-27',
@@ -135,7 +135,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'sandra',
     name: 'FEBNCHAK SANDRA',
-    position: 'Full-Stack',
+    position: 'Développeurs & Produits',
     role: 'Développeuse Full-Stack · Mobile & Web',
     expertise: 'Conception d’applications mobiles et web de bout en bout, interfaces responsives, déploiement et exploration autonome de technologies modernes.',
     githubUsername: 'FEBNCHAK',
@@ -157,7 +157,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'hassane',
     name: 'HASSANE YOUSSOUF OUMAR',
-    position: 'Backend & Data',
+    position: 'Développeurs & Produits',
     role: 'Développeur Full-Stack · Backend & Réseaux',
     expertise: 'APIs Node.js/NestJS, bases de données PostgreSQL/MongoDB, mobile React Native/Flutter et réseaux informatiques.',
     githubUsername: 'Hawadja',
@@ -184,7 +184,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'ange',
     name: 'Mokam Zune Ange Gabrielle',
-    position: 'Backend & Data',
+    position: 'Sécurité, Cloud & Infrastructure',
     role: 'Développeuse Backend · DevSecOps',
     expertise: 'Backends NestJS sécurisés, conteneurisation Docker, CI/CD, administration de bases de données et cybersécurité défensive.',
     githubUsername: 'Ange55-star',
@@ -210,7 +210,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'juvenal',
     name: 'SINENG KENGNI JUVENAL',
-    position: 'Backend & Data',
+    position: 'Sécurité, Cloud & Infrastructure',
     role: 'Développeur Full-Stack · Sécurité applicative',
     expertise: 'Systèmes distribués, APIs sécurisées, Rust, agents IA (MCP), cybersécurité et data science.',
     githubUsername: 'SKJUV',
@@ -249,7 +249,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'pierre',
     name: 'TCHINDA FOGANG PIERRE LEGRAND',
-    position: 'Backend & Data',
+    position: 'Sécurité, Cloud & Infrastructure',
     role: 'Développeur Web Full-Stack · Analyste Sécurité',
     expertise: 'Développement web React/TypeScript et Node.js/Django, sécurité applicative (OWASP Top 10, audit de code, pentest) et déploiement Docker.',
     githubUsername: 'Tchinda-BL4Z3',

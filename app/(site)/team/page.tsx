@@ -10,7 +10,7 @@ import { POSITION_ORDER, TEAM } from '@/lib/data/team'
 
 export const metadata: Metadata = {
   title: 'Équipe — Les membres du collectif',
-  description: `Les ${TEAM.length} membres de Kernel Forge : lead, frontend, mobile, backend et data. Chaque profil a un CV public avec ses dépôts, compétences et certifications.`,
+  description: `Les ${TEAM.length} membres de Kernel Forge répartis en ${POSITION_ORDER.length} pôles : Direction & CEO, Design & Marketing, Développeurs & Produits, Sécurité & Infrastructure.`,
   alternates: { canonical: '/team' },
   openGraph: { title: 'Équipe — Kernel Forge', description: 'Des étudiants qui livrent, relisent et transmettent.', url: '/team' },
 }
@@ -21,7 +21,7 @@ export default function TeamPage() {
       <PageIntro
         tone="paper"
         title={<>{TEAM.length} membres, {POSITION_ORDER.length} pôles, <span className="text-forge-deep">un seul dépôt d’idées.</span></>}
-        lead="Frontend, mobile, backend et architecture. Chaque membre a une page CV publique : dépôts, compétences, formation et certifications vérifiables."
+        lead="Direction & CEO, design & marketing, développeurs produits et cybersécurité. Chaque membre a une page CV publique : projets, compétences, formation et certifications vérifiables."
         aside={
           <div className="relative mx-auto w-[70%] max-w-xs lg:w-[76%]">
             <div className="absolute inset-x-[10%] bottom-0 top-[16%] rounded-[3rem] border-2 border-ink bg-ember shadow-hard" aria-hidden="true" />

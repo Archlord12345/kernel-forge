@@ -10,10 +10,10 @@ import { isSupabaseConfigured, supabase, type Member } from '@/lib/supabase'
 import { TEAM_PROFILES } from '@/lib/team-profiles'
 
 const POSITION_ICONS: Record<Position, { icon: SpotIconName; tone: 'forge' | 'ember' | 'creeper' | 'paper-2' }> = {
-  'Lead & Architecture': { icon: 'build', tone: 'forge' },
-  Frontend: { icon: 'web', tone: 'ember' },
-  Mobile: { icon: 'mobile', tone: 'creeper' },
-  'Backend & Data': { icon: 'api', tone: 'paper-2' },
+  'Direction & CEO': { icon: 'rocket', tone: 'forge' },
+  'Design, Produit & Marketing': { icon: 'design', tone: 'ember' },
+  'Développeurs & Produits': { icon: 'build', tone: 'creeper' },
+  'Sécurité, Cloud & Infrastructure': { icon: 'shield', tone: 'paper-2' },
 }
 
 const PROFILE_IDS = new Set(TEAM_PROFILES.map((profile) => profile.id))
@@ -21,7 +21,7 @@ const PROFILE_IDS = new Set(TEAM_PROFILES.map((profile) => profile.id))
 function fromMemberRow(row: Member): TeamMember | null {
   const profile = row.profile
   if (!profile?.full_name) return null
-  const position = (POSITION_ORDER as string[]).includes(row.position) ? (row.position as Position) : 'Backend & Data'
+  const position = (POSITION_ORDER as string[]).includes(row.position) ? (row.position as Position) : 'Développeurs & Produits'
   return { id: row.id, name: profile.full_name, role: profile.bio?.split('·')[0]?.trim() ?? position, position, focus: profile.bio?.split('·')[1]?.trim() ?? '', github: profile.github_username ?? '', avatarUrl: profile.avatar_url }
 }
 

@@ -6,10 +6,10 @@ import type { TeamMember } from '@/lib/data/team'
 import { cn } from '@/lib/utils'
 
 const toneByPosition: Record<string, string> = {
-  'Lead & Architecture': 'bg-forge',
-  Frontend: 'bg-ember',
-  Mobile: 'bg-creeper',
-  'Backend & Data': 'bg-paper-2',
+  'Direction & CEO': 'bg-forge',
+  'Design, Produit & Marketing': 'bg-ember',
+  'Développeurs & Produits': 'bg-creeper',
+  'Sécurité, Cloud & Infrastructure': 'bg-paper-2',
 }
 
 export function MemberCard({ member, hasProfile }: { member: TeamMember; hasProfile: boolean }) {

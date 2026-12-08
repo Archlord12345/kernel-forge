@@ -8,10 +8,10 @@ import { IconTile } from '@/components/ui/spot-icon'
 import { POSITION_ORDER, TEAM } from '@/lib/data/team'
 
 const ringByPosition: Record<string, string> = {
-  'Lead & Architecture': 'bg-forge',
-  Frontend: 'bg-ember',
-  Mobile: 'bg-creeper',
-  'Backend & Data': 'bg-paper-2',
+  'Direction & CEO': 'bg-forge',
+  'Design, Produit & Marketing': 'bg-ember',
+  'Développeurs & Produits': 'bg-creeper',
+  'Sécurité, Cloud & Infrastructure': 'bg-paper-2',
 }
 
 export function TeamStrip() {
@@ -28,7 +28,7 @@ export function TeamStrip() {
                   <p className="font-display text-sm font-extrabold text-smoke">{TEAM.length} membres, {POSITION_ORDER.length} pôles</p>
                 </div>
                 <h2 className="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">Des étudiants qui livrent, relisent et transmettent.</h2>
-                <p className="mt-4 max-w-xl text-lg leading-8 text-smoke">Frontend, mobile, backend et architecture : chaque membre a un CV public sur ce site, avec ses projets, ses compétences et ses certifications.</p>
+                <p className="mt-4 max-w-xl text-lg leading-8 text-smoke">Direction & CEO, design & marketing, développement produit et cybersécurité : chaque membre a un CV public sur ce site, avec ses projets, ses compétences et ses certifications.</p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button href="/team" variant="ink" className="shine">Rencontrer l’équipe <ArrowRight className="h-4 w-4" /></Button>
                   <Button href="/community" variant="paper">Rejoindre le collectif</Button>
