@@ -91,8 +91,8 @@ export const TEAM_PROFILES: TeamProfile[] = [
   {
     id: 'judith',
     name: 'Mandeng Judith Oceanne',
-    position: 'Développeurs & Produits',
-    role: 'Développeuse mobile',
+    position: 'Design, Produit & Marketing',
+    role: 'Design, Produit & Développeuse mobile',
     expertise: 'Prototypage d’applications, interfaces JavaScript/TypeScript et projets Java.',
     githubUsername: 'oceannemj',
     avatarUrl: 'https://ui-avatars.com/api/?name=Mandeng%20Judith%20Oceanne&background=16a34a&color=fff&size=256&bold=true',
