@@ -330,6 +330,39 @@ export const TEAM_PROFILES: TeamProfile[] = [
     certifications: [],
     evidence: 'Profil GitHub public (TesMarcel, membre de l’organisation KERNEL-FORGE-G) et dépôts publics consultés. Aucun profil LinkedIn public trouvé : à compléter par le membre.',
   },
+  {
+    id: 'charles',
+    name: 'CHARLES CYRILLE KAMGA MUKAM',
+    position: 'Sécurité, Cloud & Infrastructure',
+    role: 'Développeur Backend & Systèmes · Cybersécurité',
+    expertise: 'Services asynchrones Python (FastAPI/Flask), ingénierie systèmes sous Arch Linux, sockets POSIX en C, WebRTC temps réel et sécurité applicative (OWASP).',
+    githubUsername: 'charles-kamga',
+    avatarUrl: '/team/charles.webp',
+    summary: 'Développeur backend et systèmes basé à Yaoundé, titulaire du certificat professionnel IBM Cybersecurity Analyst. Il conçoit des services Python haute disponibilité, des outils système sous Arch Linux/Hyprland et des protocoles réseau locaux sécurisés sans dépendance cloud. Contributeur actif à Python Cameroun, bénévole GDG et créateur de la chaîne éducative Charltech.',
+    skills: ['Python (FastAPI / Flask)', 'C (Sockets POSIX)', 'Node.js / Express', 'WebRTC / Socket.IO', 'Arch Linux / Hyprland', 'Docker', 'AppSec / OWASP Top 10', 'Wireshark / OpenSSL / Iptables', 'FFmpeg / Edge-TTS / Whisper', 'SQL / Sécurité BDD', 'Git / GitHub'],
+    education: ['Étudiant en informatique — Yaoundé, Cameroun, en cours'],
+    projects: [
+      { name: 'DarwinxShare Pro', description: 'Moteur de transfert Wi-Fi haute vitesse entre Linux et iOS avec serveur Flask embarqué, zéro cloud et gestion de sockets locaux.', href: 'https://github.com/charles-kamga/darwinxShare' },
+      { name: 'Faceless Pipeline', description: 'Pipeline CLI autonome de génération et publication de Shorts YouTube 9:16 (cascade multi-LLM, Edge-TTS, Whisper, FFmpeg).', href: 'https://github.com/charles-kamga/faceless-pipeline' },
+      { name: 'DarwinX Neighbour', description: 'Assistant de bureau modulaire et HUD persistant pour Arch Linux / Hyprland développé en Python 3 et CustomTkinter (PipeWire/MPV).', href: 'https://github.com/charles-kamga/Skilling-Darwinx-1' },
+      { name: 'MeetLocal', description: 'Plateforme de visioconférence et partage d’écran temps réel basée sur WebRTC, Node.js et Socket.IO avec isolation des salons par token.', href: 'https://github.com/charles-kamga/meetlocal' },
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/charles-kamga' },
+      { label: 'Portfolio', href: 'https://www.charleskamga.me/' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/charles-kamga-mukam/' },
+      { label: 'X (Twitter)', href: 'https://x.com/CharlesK8376' },
+    ],
+    certifications: [
+      { name: 'IBM Cybersecurity Analyst Professional Certificate (8 modules)', issuer: 'IBM via Coursera', verification: 'https://coursera.org/verify/professional-cert/23EHCOD97GM5' },
+      { name: 'Penetration Testing, Threat Hunting, and Cryptography', issuer: 'IBM via Coursera', verification: 'https://coursera.org/verify/TWNU7CJV4YTV' },
+      { name: 'Cybersecurity Architecture', issuer: 'IBM via Coursera', verification: 'https://www.coursera.org/account/accomplishments/verify/EBW3CRFP2I8E' },
+      { name: 'IoT Wireless & Cloud Emerging Technologies', issuer: 'Yonsei University via Coursera', verification: 'https://www.coursera.org/account/accomplishments/verify/QH4JCLEFWJYA' },
+    ],
+    languages: ['Français', 'Anglais'],
+    interests: ['Python Cameroun', 'GDG Yaoundé', 'Chaîne éducative Charltech', 'Arch Linux & Hack The Box'],
+    evidence: 'Portfolio officiel (charleskamga.me), profil GitHub public (charles-kamga, 65 dépôts), LinkedIn et certifications Coursera/IBM vérifiables consultés.',
+  },
 ]
 
 export function getTeamProfile(id: string) {

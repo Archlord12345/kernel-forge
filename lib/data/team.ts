@@ -41,6 +41,7 @@ export const TEAM: TeamMember[] = [
   { id: 'juvenal', name: 'Sineng Kengni Juvenal', role: 'Architecte full-stack · Sécurité & IA', position: 'Sécurité, Cloud & Infrastructure', focus: 'APIs sécurisées, Rust, agents IA (MCP) & cybersécurité', github: 'SKJUV', avatarUrl: 'https://github.com/SKJUV.png', email: 'sinengjuvenal@gmail.com' },
   { id: 'ange', name: 'Mokam Ange Gabrielle', role: 'Développeuse backend · DevSecOps', position: 'Sécurité, Cloud & Infrastructure', focus: 'NestJS, Docker, CI/CD & cybersécurité défensive', github: 'Ange55-star', avatarUrl: null, email: 'ange.mokam@facsciences-uy1.cm' },
   { id: 'pierre', name: 'Tchinda Fogang Pierre Legrand', role: 'Développeur full-stack · Analyste Sécurité', position: 'Sécurité, Cloud & Infrastructure', focus: 'React/TypeScript, Node.js/Django & sécurité applicative (OWASP)', github: 'Tchinda-BL4Z3', avatarUrl: '/team/pierre.webp', email: 'pierre.tchinda@facsciences-uy1.cm' },
+  { id: 'charles', name: 'Charles Cyrille Kamga Mukam', role: 'Développeur Backend & Systèmes · Cybersécurité', position: 'Sécurité, Cloud & Infrastructure', focus: 'Python (FastAPI/Flask), Linux/Sockets C, WebRTC & AppSec', github: 'charles-kamga', avatarUrl: '/team/charles.webp', email: 'charleskamgapr@gmail.com' },
 ]
 
 export function groupByPosition(members: TeamMember[]) {
