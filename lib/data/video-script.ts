@@ -15,7 +15,7 @@ export type SpeakerId =
 
 export type KerniPose = 'waving' | 'pointing' | 'coding' | 'fixing'
 
-export type SceneMode = 'intro' | 'member' | 'roundtable' | 'outro'
+export type SceneMode = 'logo-reveal' | 'intro' | 'member' | 'roundtable' | 'outro'
 
 export type VideoCue = {
   id: string
@@ -202,7 +202,7 @@ export const VIDEO_CAST: Record<SpeakerId, CastMember> = {
 }
 
 export const VIDEO_CHAPTERS: VideoChapter[] = [
-  { index: 0, title: 'Bienvenue à la Forge avec Kerni', subtitle: 'Manifeste, UY1 & culture open source', startSec: 0, endSec: 90, scene: 'intro' },
+  { index: 0, title: 'Logo Reveal & Bienvenue avec Kerni', subtitle: 'Générique d’ouverture, manifeste & culture open source', startSec: 0, endSec: 90, scene: 'logo-reveal' },
   { index: 1, title: 'Ravel Nghomsi', subtitle: 'Direction & CEO · Fondateur', startSec: 90, endSec: 180, scene: 'member', featuredMemberId: 'ravel' },
   { index: 2, title: 'Aliyatou Rachid', subtitle: 'Design, Produit & Marketing', startSec: 180, endSec: 255, scene: 'member', featuredMemberId: 'aliya' },
   { index: 3, title: 'Mandeng Judith Oceanne', subtitle: 'Design, Produit & Mobile', startSec: 255, endSec: 320, scene: 'member', featuredMemberId: 'judith' },
@@ -220,27 +220,33 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
 ]
 
 export const VIDEO_CUES: VideoCue[] = [
-  // CH 0 — Intro par Kerni (0:00 -> 1:30)
+  // CH 0 — Logo Reveal (0:00 -> 0:12) + Intro par Kerni (0:12 -> 1:30)
   {
-    id: 'c0-1', startSec: 0, endSec: 22, chapterIndex: 0, scene: 'intro', speakerId: 'kerni', kerniPose: 'waving',
+    id: 'c0-0', startSec: 0, endSec: 12, chapterIndex: 0, scene: 'logo-reveal', speakerId: 'kerni', kerniPose: 'waving',
+    captionTitle: 'KERNEL FORGE',
+    text: 'Kernel Forge présente… Code. Forge. Impact. Le collectif étudiant open source de l’Université de Yaoundé I.',
+    highlights: ['CODE.', 'FORGE.', 'IMPACT.'],
+  },
+  {
+    id: 'c0-1', startSec: 12, endSec: 28, chapterIndex: 0, scene: 'intro', speakerId: 'kerni', kerniPose: 'waving',
     captionTitle: 'Salut ! Moi c’est Kerni',
     text: 'Salut tout le monde ! Je suis Kerni, la mascotte robot de Kernel Forge. Aujourd’hui, pendant vingt minutes, je vous ouvre grand les portes de notre atelier numérique à l’Université de Yaoundé I !',
     highlights: ['Code. Forge. Impact.', 'Université de Yaoundé I', '12 membres · 4 pôles'],
   },
   {
-    id: 'c0-2', startSec: 22, endSec: 46, chapterIndex: 0, scene: 'intro', speakerId: 'kerni', kerniPose: 'pointing',
+    id: 'c0-2', startSec: 28, endSec: 50, chapterIndex: 0, scene: 'intro', speakerId: 'kerni', kerniPose: 'pointing',
     captionTitle: 'Notre devise : Code. Forge. Impact.',
     text: 'Ici, on ne se contente pas d’écrire du code pour des exposés. On forge de vrais logiciels utiles, documentés et pensés pour le terrain : gestion universitaire offline-first, écologie citoyenne, cybersécurité, outils Rust et agents IA.',
     highlights: ['18 projets livrés', 'Open source', 'Offline-first'],
   },
   {
-    id: 'c0-3', startSec: 46, endSec: 70, chapterIndex: 0, scene: 'intro', speakerId: 'kerni', kerniPose: 'coding',
+    id: 'c0-3', startSec: 50, endSec: 72, chapterIndex: 0, scene: 'intro', speakerId: 'kerni', kerniPose: 'coding',
     captionTitle: 'Quatre pôles complémentaires',
     text: 'Notre collectif fonctionne comme un vrai studio d’ingénierie : un pôle Direction & CEO, un pôle Design, Produit & Marketing, un pôle Développeurs & Produits, et un pôle Sécurité, Cloud & Infrastructure.',
     highlights: ['Direction & CEO', 'Design & Marketing', 'Développeurs', 'Sécurité & Cloud'],
   },
   {
-    id: 'c0-4', startSec: 70, endSec: 90, chapterIndex: 0, scene: 'intro', speakerId: 'kerni', kerniPose: 'waving',
+    id: 'c0-4', startSec: 72, endSec: 90, chapterIndex: 0, scene: 'intro', speakerId: 'kerni', kerniPose: 'waving',
     captionTitle: 'Place à l’équipage !',
     text: 'J’ai invité chacun des douze membres en version cartoon pour se présenter personnellement, puis nous terminerons tous ensemble autour d’une grande table ronde. On commence tout de suite avec notre fondateur !',
     highlights: ['12 portraits cartoon', 'Table ronde finale'],

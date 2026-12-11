@@ -74,11 +74,70 @@ export function PresentationPlayer() {
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const lastSpokenCueRef = useRef<string | null>(null)
+  const logoSfxPlayedRef = useRef(false)
 
   const activeCue = useMemo(() => getActiveCue(timeSec), [timeSec])
   const activeChapter = VIDEO_CHAPTERS[activeCue.chapterIndex] ?? VIDEO_CHAPTERS[0]
   const speaker = VIDEO_CAST[activeCue.speakerId]
   const featuredMember = activeCue.featuredMemberId ? VIDEO_CAST[activeCue.featuredMemberId] : null
+
+  // Web Audio cinematic forge impact SFX for the opening logo reveal
+  useEffect(() => {
+    if (activeCue.scene !== 'logo-reveal' || !playing || muted) {
+      if (activeCue.scene !== 'logo-reveal') logoSfxPlayedRef.current = false
+      return
+    }
+    if (logoSfxPlayedRef.current || timeSec > 2) return
+    logoSfxPlayedRef.current = true
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+      if (!AudioCtx) return
+      const ctx = new AudioCtx()
+      const now = ctx.currentTime
+
+      // Rising forge ignition sweep
+      const sweepOsc = ctx.createOscillator()
+      const sweepGain = ctx.createGain()
+      sweepOsc.type = 'sawtooth'
+      sweepOsc.frequency.setValueAtTime(90, now)
+      sweepOsc.frequency.exponentialRampToValueAtTime(340, now + 0.9)
+      sweepGain.gain.setValueAtTime(0.001, now)
+      sweepGain.gain.linearRampToValueAtTime(0.06, now + 0.75)
+      sweepGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95)
+      sweepOsc.connect(sweepGain).connect(ctx.destination)
+      sweepOsc.start(now)
+      sweepOsc.stop(now + 1.0)
+
+      // Deep anvil impact drop at 0.9s
+      const boomOsc = ctx.createOscillator()
+      const boomGain = ctx.createGain()
+      boomOsc.type = 'sine'
+      boomOsc.frequency.setValueAtTime(150, now + 0.9)
+      boomOsc.frequency.exponentialRampToValueAtTime(42, now + 1.8)
+      boomGain.gain.setValueAtTime(0.001, now + 0.88)
+      boomGain.gain.linearRampToValueAtTime(0.18, now + 0.92)
+      boomGain.gain.exponentialRampToValueAtTime(0.001, now + 1.9)
+      boomOsc.connect(boomGain).connect(ctx.destination)
+      boomOsc.start(now + 0.88)
+      boomOsc.stop(now + 1.95)
+
+      // Bright forge chord shimmer at 1.2s
+      ;[523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator()
+        const g = ctx.createGain()
+        osc.type = 'triangle'
+        osc.frequency.setValueAtTime(freq, now + 1.15 + i * 0.08)
+        g.gain.setValueAtTime(0.001, now + 1.15 + i * 0.08)
+        g.gain.linearRampToValueAtTime(0.04, now + 1.25 + i * 0.08)
+        g.gain.exponentialRampToValueAtTime(0.001, now + 2.5)
+        osc.connect(g).connect(ctx.destination)
+        osc.start(now + 1.15 + i * 0.08)
+        osc.stop(now + 2.55)
+      })
+    } catch {
+      // AudioContext blocked or unsupported
+    }
+  }, [activeCue.scene, playing, muted, timeSec])
 
   // Determine animated pose for the featured member based on cue & playback pulse
   const featuredPose: MemberPose = useMemo(() => {
@@ -234,6 +293,93 @@ export function PresentationPlayer() {
           {/* SCENE CONTENT */}
           <div className="relative z-10 flex h-full w-full items-center justify-center px-4 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-16">
             <AnimatePresence mode="wait">
+              {/* OPENING LOGO REVEAL SCENE (00:00 -> 00:12) */}
+              {activeCue.scene === 'logo-reveal' && (
+                <motion.div
+                  key="logo-reveal-scene"
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduced ? undefined : { opacity: 0, scale: 1.06 }}
+                  transition={{ duration: 0.45 }}
+                  className="relative flex w-full max-w-4xl flex-col items-center justify-center text-center"
+                >
+                  {/* Expanding Forge Shockwave Rings */}
+                  {!reduced && (
+                    <>
+                      <motion.div
+                        initial={{ scale: 0.3, opacity: 0.9 }}
+                        animate={{ scale: 2.2, opacity: 0 }}
+                        transition={{ duration: 1.8, delay: 0.7, ease: 'easeOut' }}
+                        className="pointer-events-none absolute h-48 w-48 rounded-full border-4 border-forge sm:h-64 sm:w-64"
+                        aria-hidden="true"
+                      />
+                      <motion.div
+                        initial={{ scale: 0.4, opacity: 0.7 }}
+                        animate={{ scale: 1.9, opacity: 0 }}
+                        transition={{ duration: 2.1, delay: 1.0, ease: 'easeOut' }}
+                        className="pointer-events-none absolute h-48 w-48 rounded-full border-2 border-creeper sm:h-64 sm:w-64"
+                        aria-hidden="true"
+                      />
+                    </>
+                  )}
+
+                  {/* Rotating Dashed Forge Halo + Logo Slam */}
+                  <div className="relative flex items-center justify-center">
+                    <motion.div
+                      animate={reduced ? undefined : { rotate: 360 }}
+                      transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+                      className="pointer-events-none absolute -inset-5 rounded-full border-2 border-dashed border-forge/60 sm:-inset-7"
+                      aria-hidden="true"
+                    />
+                    <motion.div
+                      initial={reduced ? false : { scale: 0.25, rotate: -14, opacity: 0 }}
+                      animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                      transition={{ type: 'spring', stiffness: 220, damping: 16, delay: 0.35 }}
+                      className="relative overflow-hidden rounded-3xl border-4 border-forge bg-ink shadow-[0_0_60px_rgba(255,122,0,0.45)]"
+                    >
+                      <img
+                        src="/kernel-forge-logo.png"
+                        alt="Logo officiel Kernel Forge"
+                        className="h-36 w-36 object-cover sm:h-48 sm:w-48 md:h-56 md:w-56"
+                      />
+                    </motion.div>
+                  </div>
+
+                  {/* Kinetic Tagline Lockup */}
+                  <motion.div
+                    initial={reduced ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.55, delay: 1.0 }}
+                    className="mt-5 space-y-2"
+                  >
+                    <p className="font-pixel text-[10px] uppercase tracking-[0.25em] text-creeper sm:text-xs">
+                      Université de Yaoundé I · Collectif Open Source
+                    </p>
+                    <h2 className="font-display text-3xl font-extrabold tracking-tight text-paper sm:text-5xl">
+                      KERNEL <span className="text-forge">FORGE</span>
+                    </h2>
+                    <div className="flex items-center justify-center gap-2 pt-1">
+                      {['CODE.', 'FORGE.', 'IMPACT.'].map((word, idx) => (
+                        <motion.span
+                          key={word}
+                          initial={reduced ? false : { opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 1.4 + idx * 0.25, type: 'spring', stiffness: 320, damping: 20 }}
+                          className={cn(
+                            'rounded-full border-2 border-ink px-3 py-0.5 font-display text-xs font-extrabold sm:text-sm',
+                            idx === 0 && 'bg-paper text-ink',
+                            idx === 1 && 'bg-forge text-ink',
+                            idx === 2 && 'bg-creeper text-ink',
+                          )}
+                        >
+                          {word}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+
               {/* INTRO / OUTRO SCENE */}
               {(activeCue.scene === 'intro' || activeCue.scene === 'outro') && (
                 <motion.div
@@ -504,7 +650,7 @@ export function PresentationPlayer() {
               }}
             />
             <div className="pointer-events-none relative mt-1 flex justify-between font-pixel text-[10px] text-sand/60">
-              <span>00:00 · Intro Kerni</span>
+              <span>00:00 · Logo Reveal</span>
               <span className="hidden sm:inline">09:00 · Développeurs</span>
               <span className="hidden md:inline">16:30 · Table ronde</span>
               <span>20:00</span>
