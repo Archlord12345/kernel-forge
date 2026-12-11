@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/projects', 0.9, 'weekly'],
     ['/services', 0.95, 'weekly'],
     ['/team', 0.8, 'monthly'],
+    ['/video', 0.85, 'monthly'],
     ['/community', 0.8, 'monthly'],
     ['/about', 0.7, 'monthly'],
     ['/contact', 0.8, 'monthly'],

@@ -19,6 +19,7 @@ export const NAV = [
   { name: 'Projets', href: '/projects' },
   { name: 'Services', href: '/services' },
   { name: 'Équipe', href: '/team' },
+  { name: 'Vidéo', href: '/video' },
   { name: 'Communauté', href: '/community' },
   { name: 'À propos', href: '/about' },
 ] as const
