@@ -117,7 +117,7 @@ export const TEAM_PROFILES: TeamProfile[] = [
     role: 'Développeur backend & mobile',
     expertise: 'Applications mobiles React Native, logique applicative TypeScript, Java et Dart.',
     githubUsername: 'WilliamMeli-27',
-    avatarUrl: 'https://github.com/WilliamMeli-27.png',
+    avatarUrl: '/avatars/cartoon/william-waving.webp',
     summary: 'Contributeur backend de Kernel Forge et étudiant à l’Université de Yaoundé I. Son activité GitHub rassemble des applications mobiles React Native exploitant les capacités du téléphone (scan Wi-Fi, télécommande infrarouge, systèmes de déverrouillage), ainsi que des projets Java et Dart.',
     skills: ['TypeScript', 'React Native', 'Java', 'Dart / Flutter', 'Applications mobiles', 'API et logique applicative', 'Git / GitHub'],
     education: ['Licence Informatique — Université de Yaoundé I (TP ICT301), en cours'],
