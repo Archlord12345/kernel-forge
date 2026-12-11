@@ -19,6 +19,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { Sticker } from '@/components/ui/sticker'
+import { AnimatedScenery } from '@/components/video/animated-scenery'
 import {
   VIDEO_CAST,
   VIDEO_CHAPTERS,
@@ -63,6 +64,21 @@ function memberPoseSrc(id: Exclude<SpeakerId, 'kerni'>, pose: MemberPose) {
 }
 
 const SPEEDS = [1, 1.25, 1.5, 2] as const
+
+function VoiceWave({ active }: { active: boolean }) {
+  return (
+    <span className="inline-flex h-4 items-end gap-0.5" aria-hidden="true">
+      {[0, 0.15, 0.3].map((delay, i) => (
+        <motion.span
+          key={i}
+          animate={active ? { height: ['25%', '100%', '35%'] } : { height: '25%' }}
+          transition={{ duration: 0.55, delay, repeat: active ? Infinity : 0, ease: 'easeInOut' }}
+          className="w-1 rounded-full bg-forge"
+        />
+      ))}
+    </span>
+  )
+}
 
 export function PresentationPlayer() {
   const reduced = useReducedMotion()
@@ -267,10 +283,13 @@ export function PresentationPlayer() {
             isFullscreen ? 'flex-1' : 'aspect-video',
           )}
         >
-          {/* Comic Forge Studio Backdrop */}
-          <div className="forge-grid absolute inset-0 opacity-60" aria-hidden="true" />
-          <div className="glow-orb -left-24 -top-24 h-80 w-80 bg-forge/30 animate-drift" aria-hidden="true" />
-          <div className="glow-orb -bottom-24 -right-24 h-80 w-80 bg-creeper/20 animate-drift" aria-hidden="true" />
+          {/* Animated 2D Illustrated Studio Scenery per Scene & Pôle */}
+          <AnimatedScenery
+            scene={activeCue.scene}
+            pole={featuredMember?.pole}
+            playing={playing}
+            reduced={Boolean(reduced)}
+          />
 
           {/* Top Studio HUD */}
           <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 bg-gradient-to-b from-ink/90 via-ink/50 to-transparent px-4 py-3 sm:px-6 sm:py-4">
@@ -455,46 +474,61 @@ export function PresentationPlayer() {
                   transition={{ duration: 0.35 }}
                   className="grid w-full max-w-5xl items-center gap-4 md:grid-cols-[0.7fr_1.4fr_0.9fr]"
                 >
-                  {/* Kerni Host */}
-                  <div className="hidden flex-col items-center md:flex">
+                  {/* Kerni Host — animated entrance + floor shadow */}
+                  <motion.div
+                    initial={reduced ? false : { x: -70, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ type: 'spring', stiffness: 180, damping: 18 }}
+                    className="hidden flex-col items-center md:flex"
+                  >
                     <motion.img
                       src={KERNI_IMG[activeCue.kerniPose]}
                       alt="Kerni présente"
                       animate={
                         playing && activeCue.speakerId === 'kerni' && !reduced
-                          ? { y: [0, -8, 0], scale: [1, 1.04, 1] }
-                          : { y: 0, scale: 0.94 }
+                          ? { y: [0, -12, 0], rotate: [-2, 3, -2], scale: [1, 1.06, 1] }
+                          : playing && !reduced
+                            ? { y: [0, -4, 0], scale: 0.94 }
+                            : { y: 0, scale: 0.94 }
                       }
-                      transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                      transition={{ duration: activeCue.speakerId === 'kerni' ? 1.1 : 2.6, repeat: Infinity, ease: 'easeInOut' }}
                       className={cn(
-                        'h-40 w-40 object-contain transition-opacity',
-                        activeCue.speakerId === 'kerni' ? 'opacity-100' : 'opacity-70',
+                        'h-40 w-40 object-contain drop-shadow-[0_10px_0_rgba(0,0,0,0.4)] transition-opacity',
+                        activeCue.speakerId === 'kerni' ? 'opacity-100' : 'opacity-80',
                       )}
                     />
-                    <span className="mt-1 rounded-full bg-paper/10 px-2.5 py-0.5 font-display text-[11px] font-bold text-sand">
-                      Kerni
+                    <motion.div
+                      animate={playing && activeCue.speakerId === 'kerni' && !reduced ? { scaleX: [1, 0.78, 1] } : { scaleX: 0.9 }}
+                      transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
+                      className="h-3 w-24 rounded-full bg-black/50 blur-[2px]"
+                      aria-hidden="true"
+                    />
+                    <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-2.5 py-0.5 font-display text-[11px] font-bold text-sand ring-1 ring-paper/15">
+                      Kerni <VoiceWave active={playing && activeCue.speakerId === 'kerni'} />
                     </span>
-                  </div>
+                  </motion.div>
 
                   {/* Speech Bubble + Highlights */}
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border-2 border-ink bg-forge px-3 py-0.5 font-display text-xs font-extrabold text-ink">
+                      <span className="rounded-full border-2 border-ink bg-forge px-3 py-0.5 font-display text-xs font-extrabold text-ink shadow-hard-sm">
                         {featuredMember.pole}
                       </span>
-                      <span className="font-display text-xs font-bold text-ember">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/75 px-2.5 py-0.5 font-display text-xs font-bold text-ember">
                         {activeCue.speakerId === 'kerni' ? 'Kerni présente…' : `${featuredMember.shortName} parle`}
+                        <VoiceWave active={playing} />
                       </span>
                     </div>
-                    <h2 className="font-display text-xl font-extrabold leading-tight text-paper sm:text-3xl">
+                    <h2 className="font-display text-xl font-extrabold leading-tight text-paper drop-shadow sm:text-3xl">
                       {featuredMember.name}
                     </h2>
                     <p className="font-display text-xs font-bold text-creeper sm:text-sm">{featuredMember.role}</p>
                     <motion.div
                       key={activeCue.id}
-                      initial={reduced ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="rounded-2xl border-2 border-ink bg-paper p-3.5 text-xs font-medium leading-5 text-ink shadow-hard sm:p-4 sm:text-sm sm:leading-6"
+                      initial={reduced ? false : { opacity: 0, y: 10, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                      className="relative rounded-2xl border-2 border-ink bg-paper p-3.5 text-xs font-medium leading-5 text-ink shadow-hard sm:p-4 sm:text-sm sm:leading-6"
                     >
                       {activeCue.text}
                     </motion.div>
@@ -503,7 +537,7 @@ export function PresentationPlayer() {
                         {activeCue.highlights.map((item) => (
                           <span
                             key={item}
-                            className="rounded-full border border-paper/25 bg-ink-2 px-2.5 py-0.5 font-display text-[11px] font-bold text-sand"
+                            className="rounded-full border border-paper/25 bg-ink/85 px-2.5 py-0.5 font-display text-[11px] font-bold text-sand"
                           >
                             {item}
                           </span>
@@ -512,32 +546,49 @@ export function PresentationPlayer() {
                     )}
                   </div>
 
-                  {/* Featured Member Cartoon Character */}
-                  <div className="flex flex-col items-center">
+                  {/* Featured Member Cartoon Character — bouncy hop entrance + pose animation + floor shadow */}
+                  <motion.div
+                    initial={reduced ? false : { x: 90, opacity: 0, rotate: 4 }}
+                    animate={{ x: 0, opacity: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 170, damping: 16 }}
+                    className="flex flex-col items-center"
+                  >
                     <motion.div
                       animate={
                         playing && activeCue.speakerId === featuredMember.id && !reduced
-                          ? { y: [0, -7, 0] }
-                          : { y: 0 }
+                          ? { y: [0, -11, 0], rotate: [-1.5, 2, -1.5], scale: [1, 1.04, 1] }
+                          : playing && !reduced
+                            ? { y: [0, -4, 0] }
+                            : { y: 0 }
                       }
-                      transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                      transition={{ duration: activeCue.speakerId === featuredMember.id ? 1.05 : 2.4, repeat: Infinity, ease: 'easeInOut' }}
                       className={cn(
                         'relative overflow-hidden rounded-3xl border-4 bg-paper p-1 shadow-hard transition-all',
                         activeCue.speakerId === featuredMember.id
-                          ? 'border-forge ring-4 ring-forge/40'
-                          : 'border-paper/40',
+                          ? 'border-forge ring-4 ring-forge/45'
+                          : 'border-paper/50',
                       )}
                     >
-                      <img
+                      <motion.img
+                        key={featuredPose}
+                        initial={reduced ? false : { opacity: 0.6, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.25 }}
                         src={memberPoseSrc(activeCue.featuredMemberId, featuredPose)}
                         alt={`Avatar cartoon de ${featuredMember.name}`}
                         className="h-36 w-36 rounded-2xl object-cover sm:h-48 sm:w-48 md:h-56 md:w-56"
                       />
                     </motion.div>
-                    <span className="mt-2 rounded-full border-2 border-ink bg-creeper px-3 py-0.5 font-display text-xs font-extrabold text-ink">
-                      {featuredMember.shortName}
+                    <motion.div
+                      animate={playing && activeCue.speakerId === featuredMember.id && !reduced ? { scaleX: [1, 0.76, 1] } : { scaleX: 0.92 }}
+                      transition={{ duration: 1.05, repeat: Infinity, ease: 'easeInOut' }}
+                      className="mt-1 h-3 w-28 rounded-full bg-black/50 blur-[2px]"
+                      aria-hidden="true"
+                    />
+                    <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-creeper px-3 py-0.5 font-display text-xs font-extrabold text-ink shadow-hard-sm">
+                      {featuredMember.shortName} <VoiceWave active={playing && activeCue.speakerId === featuredMember.id} />
                     </span>
-                  </div>
+                  </motion.div>
                 </motion.div>
               )}
 
@@ -554,9 +605,9 @@ export function PresentationPlayer() {
                     <Sparkles className="h-3.5 w-3.5" /> Table ronde finale — Toute l’équipe échange avec Kerni
                   </div>
 
-                  {/* Semicircle / Studio Grid of all 13 cartoon characters */}
+                  {/* Semicircle / Studio Grid of all 13 cartoon characters around the roundtable */}
                   <div className="grid w-full grid-cols-5 gap-2 sm:grid-cols-7 sm:gap-2.5">
-                    {(['kerni', ...MEMBER_IDS] as SpeakerId[]).map((id) => {
+                    {(['kerni', ...MEMBER_IDS] as SpeakerId[]).map((id, idx) => {
                       const isSpeaking = activeCue.speakerId === id
                       const member = VIDEO_CAST[id]
                       const src =
@@ -566,15 +617,30 @@ export function PresentationPlayer() {
                       return (
                         <motion.div
                           key={id}
-                          animate={isSpeaking && playing && !reduced ? { y: [0, -6, 0], scale: 1.08 } : { y: 0, scale: isSpeaking ? 1.06 : 0.94 }}
-                          transition={{ duration: 1.2, repeat: isSpeaking && playing ? Infinity : 0 }}
+                          animate={
+                            isSpeaking && playing && !reduced
+                              ? { y: [0, -10, 0], rotate: [-2, 2, -2], scale: 1.1 }
+                              : playing && !reduced
+                                ? { y: [0, idx % 2 === 0 ? -3 : -2, 0], scale: 0.94 }
+                                : { y: 0, scale: isSpeaking ? 1.06 : 0.94 }
+                          }
+                          transition={{
+                            duration: isSpeaking ? 0.95 : 2.2 + (idx % 3) * 0.4,
+                            repeat: playing ? Infinity : 0,
+                            ease: 'easeInOut',
+                          }}
                           className={cn(
-                            'flex flex-col items-center rounded-2xl border-2 p-1 transition-all',
+                            'relative flex flex-col items-center rounded-2xl border-2 p-1 transition-all',
                             isSpeaking
-                              ? 'z-10 border-forge bg-forge/20 ring-2 ring-forge'
-                              : 'border-paper/15 bg-ink-2/70 opacity-75',
+                              ? 'z-10 border-forge bg-forge/25 ring-2 ring-forge shadow-[0_0_24px_rgba(255,122,0,0.45)]'
+                              : 'border-paper/15 bg-ink-2/75 opacity-85',
                           )}
                         >
+                          {isSpeaking && (
+                            <span className="absolute -right-1 -top-2 rounded-full border border-ink bg-forge px-1.5 py-0.5 font-display text-[9px] font-extrabold text-ink shadow-hard-sm">
+                              LIVE
+                            </span>
+                          )}
                           <img
                             src={src}
                             alt={member.shortName}
